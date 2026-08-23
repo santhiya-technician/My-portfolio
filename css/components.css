@@ -1,0 +1,379 @@
+/* ==========================================================================
+   SPECIAL BRANDING & QUOTE COMPONENTS
+   - "What Drives Me?" Staggered Personal Brand Card
+   - "A Little More About Me" Rotating Quote Carousel
+   - Full-Width Closing Portfolio Statement
+   ========================================================================== */
+
+/* ==========================================================================
+   1. "WHAT DRIVES ME?" PERSONAL BRAND CARD (IN ABOUT SECTION)
+   ========================================================================== */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.about-text-column {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.about-bio {
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+  line-height: 1.75;
+}
+
+.about-highlights {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.highlight-item {
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.highlight-title {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--accent-cyan);
+}
+
+.highlight-value {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+/* Staggered "What Drives Me?" Card */
+.what-drives-me-card {
+  padding: 2.25rem;
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.85) 0%, rgba(20, 27, 50, 0.95) 100%);
+  border: 1px solid var(--border-neon);
+  border-radius: var(--radius-lg);
+  box-shadow:
+    0 15px 35px -10px rgba(0, 0, 0, 0.7),
+    0 0 25px rgba(0, 242, 254, 0.15);
+  position: relative;
+  overflow: hidden;
+}
+
+.what-drives-me-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: var(--gradient-cyber);
+}
+
+.card-header-tag {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--accent-cyan);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 0.75rem;
+}
+
+.card-title {
+  font-size: 1.45rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.driver-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.driver-line {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--text-primary);
+  opacity: 0;
+  transform: translateX(25px);
+  transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.driver-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-cyan);
+  box-shadow: 0 0 8px var(--accent-cyan);
+  margin-top: 8px;
+  flex-shrink: 0;
+}
+
+/* Stagger delays when in-view class is added */
+.what-drives-me-card.in-view .driver-line {
+  opacity: 1;
+  transform: translateX(0);
+}
+.what-drives-me-card.in-view .driver-line:nth-child(1) { transition-delay: 0.15s; }
+.what-drives-me-card.in-view .driver-line:nth-child(2) { transition-delay: 0.35s; }
+.what-drives-me-card.in-view .driver-line:nth-child(3) { transition-delay: 0.55s; }
+.what-drives-me-card.in-view .driver-line:nth-child(4) { transition-delay: 0.75s; }
+
+.driver-line:nth-child(4) {
+  font-weight: 600;
+  color: var(--accent-cyan);
+}
+
+/* ==========================================================================
+   2. "A LITTLE MORE ABOUT ME" ROTATING QUOTE CAROUSEL
+   ========================================================================== */
+.quote-carousel-section {
+  padding: 4.5rem 0;
+  position: relative;
+  z-index: 1;
+}
+
+.quote-carousel-wrapper {
+  background: radial-gradient(circle at 50% 50%, rgba(15, 23, 42, 0.9), rgba(7, 11, 20, 0.95));
+  border: 1px solid var(--border-neon);
+  border-radius: var(--radius-lg);
+  padding: 3rem 2.5rem 2.5rem;
+  max-width: 960px;
+  margin: 0 auto;
+  position: relative;
+  box-shadow:
+    0 20px 40px -15px rgba(0, 0, 0, 0.8),
+    0 0 30px rgba(121, 40, 202, 0.15);
+  backdrop-filter: blur(16px);
+  text-align: center;
+}
+
+.quote-icon-decor {
+  position: absolute;
+  top: 1.5rem;
+  left: 2rem;
+  font-size: 3rem;
+  color: rgba(0, 242, 254, 0.15);
+  font-family: Georgia, serif;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.quote-section-tag {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--accent-cyan);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-bottom: 1.75rem;
+  display: inline-block;
+}
+
+.quotes-container {
+  min-height: 140px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.quote-slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: translateY(15px);
+  transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+  pointer-events: none;
+}
+
+.quote-slide.active {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.quote-text {
+  font-size: clamp(1.15rem, 2.2vw, 1.45rem);
+  font-weight: 500;
+  line-height: 1.65;
+  color: var(--text-primary);
+  max-width: 780px;
+  font-style: italic;
+}
+
+.quote-author {
+  margin-top: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--accent-cyan);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Quote Carousel Controls */
+.quote-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-top: 2rem;
+  position: relative;
+  z-index: 10;
+}
+
+.quote-nav-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.quote-nav-btn:hover {
+  border-color: var(--accent-cyan);
+  color: var(--accent-cyan);
+  background: rgba(0, 242, 254, 0.1);
+  transform: scale(1.1);
+}
+
+.quote-dots {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.quote-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  cursor: pointer;
+  transition: all var(--transition-smooth);
+}
+
+.quote-dot:hover {
+  background: rgba(0, 242, 254, 0.5);
+}
+
+.quote-dot.active {
+  width: 24px;
+  border-radius: var(--radius-full);
+  background: var(--accent-cyan);
+  box-shadow: 0 0 10px var(--accent-cyan-glow);
+}
+
+/* ==========================================================================
+   3. PORTFOLIO CLOSING QUOTE SECTION (BEFORE CONTACT)
+   ========================================================================== */
+.closing-quote-section {
+  padding: 6rem 0 5rem;
+  position: relative;
+  z-index: 1;
+}
+
+.closing-quote-card {
+  text-align: center;
+  padding: 4.5rem 2.5rem;
+  background: linear-gradient(180deg, rgba(12, 18, 34, 0.9) 0%, rgba(7, 11, 20, 0.98) 100%);
+  border: 1px solid var(--border-neon);
+  border-radius: var(--radius-lg);
+  box-shadow:
+    0 25px 50px -12px rgba(0, 0, 0, 0.8),
+    0 0 40px rgba(0, 242, 254, 0.15);
+  position: relative;
+  overflow: hidden;
+}
+
+.closing-quote-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 500px;
+  height: 250px;
+  background: radial-gradient(circle, rgba(0, 242, 254, 0.15) 0%, transparent 70%);
+  filter: blur(40px);
+  pointer-events: none;
+}
+
+.closing-title {
+  font-size: clamp(2rem, 4.5vw, 3.25rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 1.25rem;
+  background: linear-gradient(135deg, #ffffff 0%, #00f2fe 50%, #c084fc 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1.2;
+}
+
+.closing-steps {
+  font-family: var(--font-mono);
+  font-size: clamp(0.95rem, 1.8vw, 1.25rem);
+  font-weight: 700;
+  color: var(--accent-cyan);
+  letter-spacing: 0.08em;
+  margin-bottom: 1.75rem;
+  text-transform: uppercase;
+}
+
+.closing-author {
+  font-family: var(--font-main);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  display: inline-block;
+  padding: 0.4rem 1.2rem;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-subtle);
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .quote-carousel-wrapper {
+    padding: 2rem 1.5rem 1.5rem;
+  }
+
+  .closing-quote-card {
+    padding: 3rem 1.5rem;
+  }
+}

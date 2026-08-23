@@ -1,0 +1,400 @@
+/* ==========================================================================
+   HERO SECTION & 3D DEVELOPER COMMAND CENTER VISUAL
+   Futuristic Technology Composition (Strictly No Human Images)
+   ========================================================================== */
+
+.hero-section {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding-top: calc(var(--nav-height) + 2rem);
+  padding-bottom: 4rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.95fr;
+  gap: 3.5rem;
+  align-items: center;
+}
+
+/* Hero Content Area */
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  z-index: 2;
+}
+
+.hero-intro {
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+  color: var(--accent-cyan);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 500;
+}
+
+.hero-title {
+  font-size: clamp(2.5rem, 5.5vw, 4.25rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.hero-subtitle {
+  font-size: clamp(1.2rem, 2.2vw, 1.6rem);
+  color: var(--text-secondary);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+/* Typewriter & Dynamic Roles */
+.typewriter-wrapper {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.2rem;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: clamp(1rem, 1.8vw, 1.25rem);
+  color: var(--accent-cyan);
+  padding: 0.3rem 0.8rem;
+  background: rgba(0, 242, 254, 0.08);
+  border: 1px solid rgba(0, 242, 254, 0.25);
+  border-radius: var(--radius-sm);
+  width: fit-content;
+}
+
+.typewriter-text {
+  border-right: 2px solid var(--accent-cyan);
+  padding-right: 4px;
+  animation: blink-caret 0.75s step-end infinite;
+  white-space: nowrap;
+}
+
+/* Status Pill */
+.hero-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.45rem 1.1rem;
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  border-radius: var(--radius-full);
+  color: #34d399;
+  font-size: 0.85rem;
+  font-weight: 600;
+  font-family: var(--font-mono);
+  width: fit-content;
+  letter-spacing: 0.03em;
+}
+
+.hero-status-pill .pulse-indicator {
+  width: 8px;
+  height: 8px;
+  background-color: var(--accent-emerald);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--accent-emerald);
+  animation: pulse-dot 1.8s infinite;
+}
+
+.hero-description {
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+  line-height: 1.7;
+  max-width: 540px;
+}
+
+/* Hero Action Buttons */
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-top: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.hero-social-group {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.social-label {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* ==========================================================================
+   DEVELOPER DIGITAL COMMAND CENTER (3D INTERACTIVE VISUAL)
+   ========================================================================== */
+.hero-visual-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1200px;
+  min-height: 480px;
+}
+
+.command-center {
+  position: relative;
+  width: 440px;
+  height: 440px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-style: preserve-3d;
+  transition: transform 0.2s cubic-bezier(0.1, 1, 0.2, 1);
+}
+
+/* Central Core */
+.core-sphere {
+  position: absolute;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, rgba(0, 242, 254, 0.4), rgba(121, 40, 202, 0.3) 60%, rgba(7, 11, 20, 0.95));
+  border: 1px solid rgba(0, 242, 254, 0.6);
+  box-shadow:
+    0 0 35px rgba(0, 242, 254, 0.35),
+    inset 0 0 25px rgba(0, 242, 254, 0.3),
+    0 0 70px rgba(121, 40, 202, 0.25);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  backdrop-filter: blur(8px);
+  animation: core-pulse 4s ease-in-out infinite alternate;
+}
+
+.core-code-icon {
+  font-family: var(--font-mono);
+  font-size: 1.85rem;
+  font-weight: 800;
+  color: var(--accent-cyan);
+  text-shadow: 0 0 15px var(--accent-cyan);
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+
+.core-subtext {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--accent-blue);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  margin-top: 4px;
+}
+
+/* Orbital Rings */
+.orbit-ring {
+  position: absolute;
+  border-radius: 50%;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+.ring-1 {
+  width: 230px;
+  height: 230px;
+  border: 1px dashed rgba(0, 242, 254, 0.35);
+  animation: rotate-ring-clockwise 22s linear infinite;
+  box-shadow: 0 0 20px rgba(0, 242, 254, 0.08);
+}
+
+.ring-2 {
+  width: 320px;
+  height: 320px;
+  border: 1.5px solid rgba(121, 40, 202, 0.3);
+  border-top-color: var(--accent-cyan);
+  border-bottom-color: var(--accent-purple);
+  animation: rotate-ring-counter 30s linear infinite;
+  box-shadow: 0 0 30px rgba(121, 40, 202, 0.1);
+}
+
+.ring-3 {
+  width: 410px;
+  height: 410px;
+  border: 1px dotted rgba(255, 255, 255, 0.18);
+  animation: rotate-ring-clockwise 45s linear infinite;
+}
+
+.ring-radar {
+  width: 450px;
+  height: 450px;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, transparent 0deg, transparent 270deg, rgba(0, 242, 254, 0.15) 360deg);
+  animation: rotate-ring-clockwise 6s linear infinite;
+  opacity: 0.7;
+}
+
+/* Tech Badges & Orbiting Nodes */
+.tech-badge {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.4rem 0.85rem;
+  background: rgba(15, 23, 42, 0.88);
+  border: 1px solid var(--border-neon);
+  border-radius: var(--radius-full);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  box-shadow:
+    0 8px 20px rgba(0, 0, 0, 0.4),
+    0 0 15px rgba(0, 242, 254, 0.2);
+  backdrop-filter: blur(8px);
+  z-index: 12;
+  transition: all var(--transition-fast);
+  cursor: default;
+  white-space: nowrap;
+}
+
+.tech-badge:hover {
+  transform: scale(1.15) translateZ(20px);
+  border-color: var(--accent-cyan);
+  box-shadow:
+    0 0 25px rgba(0, 242, 254, 0.5),
+    0 0 10px #fff;
+  color: var(--accent-cyan);
+}
+
+.tech-badge.cyan { border-color: rgba(0, 242, 254, 0.45); color: var(--accent-cyan); }
+.tech-badge.purple { border-color: rgba(168, 85, 247, 0.45); color: #c084fc; }
+.tech-badge.emerald { border-color: rgba(16, 185, 129, 0.45); color: #34d399; }
+.tech-badge.amber { border-color: rgba(245, 158, 11, 0.45); color: #fbbf24; }
+.tech-badge.rose { border-color: rgba(244, 63, 94, 0.45); color: #fb7185; }
+
+/* Badge Positions around command center */
+.badge-cpp { top: 8%; left: 18%; animation: float-badge-1 5s ease-in-out infinite; }
+.badge-py { top: 6%; right: 20%; animation: float-badge-2 6s ease-in-out infinite 0.5s; }
+.badge-java { top: 38%; right: -2%; animation: float-badge-1 7s ease-in-out infinite 1s; }
+.badge-js { bottom: 22%; right: 4%; animation: float-badge-2 5.5s ease-in-out infinite 1.5s; }
+.badge-html { bottom: 6%; right: 24%; animation: float-badge-1 6.5s ease-in-out infinite 2s; }
+.badge-css { bottom: 8%; left: 20%; animation: float-badge-2 5.8s ease-in-out infinite 2.5s; }
+.badge-github { bottom: 32%; left: -4%; animation: float-badge-1 6.2s ease-in-out infinite 3s; }
+.badge-dsa { top: 28%; left: -2%; animation: float-badge-2 5.2s ease-in-out infinite 3.5s; }
+.badge-ai { top: -2%; left: 45%; animation: float-badge-1 6.8s ease-in-out infinite 4s; }
+.badge-code { bottom: -3%; left: 46%; animation: float-badge-2 5.6s ease-in-out infinite 4.5s; }
+
+/* Cyber Grid Ground Effect */
+.command-grid-base {
+  position: absolute;
+  bottom: -40px;
+  width: 120%;
+  height: 90px;
+  background:
+    linear-gradient(rgba(0, 242, 254, 0.15) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 242, 254, 0.15) 1px, transparent 1px);
+  background-size: 20px 20px;
+  transform: perspective(300px) rotateX(65deg);
+  mask-image: radial-gradient(ellipse at center, black 40%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse at center, black 40%, transparent 80%);
+  opacity: 0.6;
+}
+
+/* Pulse Lines & Circuit Nodes */
+.command-svg-circuit {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+
+/* Keyframes */
+@keyframes blink-caret {
+  from, to { border-color: transparent; }
+  50% { border-color: var(--accent-cyan); }
+}
+
+@keyframes core-pulse {
+  0% { transform: scale(1); box-shadow: 0 0 35px rgba(0, 242, 254, 0.35), inset 0 0 25px rgba(0, 242, 254, 0.3); }
+  100% { transform: scale(1.05); box-shadow: 0 0 55px rgba(0, 242, 254, 0.6), inset 0 0 35px rgba(0, 242, 254, 0.5), 0 0 90px rgba(121, 40, 202, 0.4); }
+}
+
+@keyframes rotate-ring-clockwise {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes rotate-ring-counter {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+@keyframes float-badge-1 {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-9px) scale(1.04); }
+}
+
+@keyframes float-badge-2 {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(8px) scale(0.97); }
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 3rem;
+  }
+
+  .hero-content {
+    align-items: center;
+  }
+
+  .hero-description {
+    margin: 0 auto;
+  }
+
+  .hero-actions {
+    justify-content: center;
+  }
+
+  .command-center {
+    width: 360px;
+    height: 360px;
+  }
+
+  .ring-1 { width: 190px; height: 190px; }
+  .ring-2 { width: 260px; height: 260px; }
+  .ring-3 { width: 340px; height: 340px; }
+}
+
+@media (max-width: 480px) {
+  .command-center {
+    width: 300px;
+    height: 300px;
+  }
+
+  .core-sphere {
+    width: 100px;
+    height: 100px;
+  }
+
+  .core-code-icon {
+    font-size: 1.4rem;
+  }
+
+  .tech-badge {
+    padding: 0.3rem 0.6rem;
+    font-size: 0.68rem;
+  }
+}
